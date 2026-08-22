@@ -1,0 +1,5 @@
+sentence-transformers[onnx]
+fastapi[standard]
+uvicorn[standard]
+lancedb
+pydantic

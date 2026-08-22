@@ -1,0 +1,4 @@
+models/** filter=lfs diff=lfs merge=lfs -text
+lancedb_data/** filter=lfs diff=lfs merge=lfs -text
+test_lancedb_data/** filter=lfs diff=lfs merge=lfs -text
+models/multilingual-e5-small-onnx/model.onnx filter=lfs diff=lfs merge=lfs -text

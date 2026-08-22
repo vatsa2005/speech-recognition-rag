@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Personal files
+tester.py
+sample.m4a
+output.wav
+output_response.wav
+sample_audio.wav
+rate_limitter_tester.py
+
+.env
+
+
