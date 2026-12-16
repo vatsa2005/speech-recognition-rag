@@ -18,6 +18,7 @@ dependencies = [
     "pandas>=3.0.5",
     "redis>=8.1.0",
     "httpx>=0.28.1",
+    "tenacity>=9.1.4",
 ]
 
 [tool.fastapi]

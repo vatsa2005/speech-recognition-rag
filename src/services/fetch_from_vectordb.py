@@ -3,14 +3,14 @@ import os
 import pandas as pd
 
 current_file_dir = os.path.dirname(os.path.abspath(__file__))
-uri = os.path.abspath(os.path.join(current_file_dir, "../../test_lancedb_data"))
+uri = os.path.abspath(os.path.join(current_file_dir, "../../lancedb_data"))
 
 db = lancedb.connect(uri)
 
 
-def vector_search(vector):
+def vector_search(vector, lang_code):
     print(db.table_names())
-    table = db.open_table("hi")
+    table = db.open_table(lang_code)
     print(table.schema)
     results = table.search(vector).limit(3).to_list()
     matched_text = [row["text"] for row in results]

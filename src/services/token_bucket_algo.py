@@ -1,4 +1,5 @@
 # import time
+import inspect
 #
 # import redis.asyncio as redis
 #
@@ -38,6 +39,7 @@
 # RATE_LIMITS = {}
 
 import time
+import inspect
 
 
 class DistributedTokenBucket:
@@ -88,7 +90,10 @@ class DistributedTokenBucket:
 
     async def consume(self, client_id: str, capacity: int, refill_rate: int) -> bool:
         if not self.script_sha:
-            self.script_sha = self.redis.script_load(self.lua_script)
+            sha = self.redis.script_load(self.lua_script)
+            if inspect.isawaitable(sha):
+                sha = await sha
+            self.script_sha = sha
 
         now = time.time()
 
@@ -101,4 +106,6 @@ class DistributedTokenBucket:
             refill_rate,  # ARGV[2]
             now,  # ARGV[3]
         )
+        if inspect.isawaitable(result):
+            result = await result
         return result == 1

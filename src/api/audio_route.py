@@ -84,12 +84,12 @@ async def websocket_endpoint(websocket: WebSocket, lang: str):
                         generate_embeddings, user_text
                     )
                     fetched_results = await asyncio.to_thread(
-                        vector_search, query_vector
+                        vector_search, query_vector, lang
                     )
-                    prompt = f"here is some user text in a native language and some context from the RAG DB. Return the reply to the user in their native language itself. Just return the reply and the context as it is. I need to check whether the context is getting / reaching you or not. Do not return any reasoning or explanation to the answer you gave. The language of user is: {lang}  User prompt: {user_text} Context: {fetched_results}"
+                    prompt = f"here is some user text in a native language. Return the reply to the user in their native language itself. Just return the reply. I need to check whether the context is getting / reaching you or not. Do not return any reasoning or explanation to the answer you gave. The language of user is: {lang}  User prompt: {user_text}"
                     # 2. Async Groq Call (Requires groq async client or httpx)
                     # This CAN be canceled mid-flight!
-                    response_text = await asyncio.to_thread(call_groq, prompt)
+                    response_text = await asyncio.to_thread(call_groq, prompt, fetched_results, lang)
                     response_text = strip_reasoning(response_text)
 
                     await websocket.send_json(
@@ -102,7 +102,7 @@ async def websocket_endpoint(websocket: WebSocket, lang: str):
                     tts_payload = {
                         "inputs": [response_text],
                         "language_code": lang,
-                        "speaker": "anushka",  # Or whatever voice model you prefer
+                        "speaker": "aditya",  # Or whatever voice model you prefer
                     }
 
                     async with websockets.connect(
@@ -118,7 +118,7 @@ async def websocket_endpoint(websocket: WebSocket, lang: str):
                                     "type": "config",
                                     "data": {
                                         "language_code": lang,
-                                        "speaker": "anushka",
+                                        "speaker": "aditya",
                                     },
                                 }
                             )
